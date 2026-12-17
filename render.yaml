@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: leasein-equipos-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: backend
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: APP_KEY
+        sync: false
+      - key: DB_URL
+        sync: false
+
+  - type: web
+    name: leasein-equipos
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        sync: false
