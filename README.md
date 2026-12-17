@@ -2,8 +2,8 @@
 
 Prueba técnica (Parte 1): API REST en Laravel con PostgreSQL y un frontend en Vue 3 con PrimeVue para buscar equipos y validar listas de códigos pegadas desde Excel.
 
-- **App:** https://leasein-equipos.onrender.com
-- **API:** https://leasein-equipos-api.onrender.com/api/equipos
+- **App:** https://leasein-equipos-25zn.onrender.com
+- **API:** https://leasein-equipos-api-ee9p.onrender.com/api/equipos
 
 > Está en el plan gratuito de Render: si la API estuvo inactiva, la primera carga puede tardar hasta un minuto.
 
