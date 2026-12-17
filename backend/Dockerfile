@@ -29,7 +29,10 @@ RUN composer install --no-interaction --prefer-dist --no-scripts --no-autoloader
 
 # Código de la aplicación
 COPY . .
+# Laravel busca un .env al arrancar; la configuración real llega por variables de entorno,
+# así que dejamos uno vacío para que no aparezcan avisos de "archivo no encontrado".
 RUN composer dump-autoload --optimize $( [ "$INSTALL_DEV" = "true" ] || echo --no-dev ) \
+    && touch .env \
     && chown -R www-data:www-data storage bootstrap/cache
 
 # Script de arranque (se le quitan los saltos de línea de Windows por si acaso)
