@@ -31,4 +31,23 @@ class Equipo extends Model
             'fecha_entrega' => 'date:Y-m-d',
         ];
     }
+
+
+     /**
+     * Compara por subcadena y sin distinguir mayúsculas: "eq" encuentra EQ001 y EQ-A12.
+     *
+     * @param  list<string>  $codigos
+     * @return list<string>
+     */
+    public static function codigosEncontrados(array $codigos): array
+    {
+        $existentes = static::pluck('codigo')->map(fn (string $codigo) => mb_strtolower($codigo));
+
+        return array_values(array_filter(
+            $codigos,
+            fn (string $buscado) => $existentes->contains(
+                fn (string $existente) => str_contains($existente, mb_strtolower($buscado))
+            ),
+        ));
+    }
 }
